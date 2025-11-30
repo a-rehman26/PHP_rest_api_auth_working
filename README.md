@@ -1,170 +1,64 @@
-PHP REST API Authentication (Core PHP + MySQL + JWT)
+🚀 PHP REST API Authentication (Core PHP + MySQL + JWT)
 
-This project is a lightweight REST API authentication system built using Core PHP, MySQL, and JWT (JSON Web Tokens)—without any frameworks.
-It includes secure user registration, login, token generation, token refreshing, and protected routes.
+A clean, lightweight, and secure REST API authentication system built using Core PHP, MySQL, and JWT (JSON Web Tokens) — without any frameworks.
+This project supports user registration, login, token generation, refresh tokens, and protected routes.
 
-🚀 Features
-
-User Registration
-
-User Login
-
-JWT Token Generation
-
-JWT Token Validation & Middleware
-
-Access Token + Refresh Token System
-
-Secure Password Hashing (password_hash)
-
-Protected Profile Route
-
-Clean Folder Structure
-
-Core PHP (no frameworks)
-
-📁 Project Structure
-PHP_REST_API_AUTH_PROJECT/
+📦 PHP_REST_API_AUTH_PROJECT
+├── 📁 api
+│   ├── 📝 register.php
+│   ├── 📝 login.php
+│   ├── 📝 profile.php
+│   └── 📝 refresh.php
 │
-├── api/
-│   ├── login.php
-│   ├── profile.php
-│   ├── refresh.php
-│   └── register.php
+├── 📁 config
+│   └── ⚙️ db.php
 │
-├── config/
-│   └── db.php
+├── 📁 helpers
+│   ├── 🔐 auth.php
+│   └── 🔑 jwt.php
 │
-├── helpers/
-│   ├── auth.php
-│   └── jwt.php
+├── 📁 public
+│   ├── 🏠 home.php
+│   ├── 📄 index.php
+│   ├── 🔐 login.php
+│   └── 🧾 register.php
 │
-├── public/
-│   ├── home.php
-│   ├── index.php
-│   ├── login.php
-│   └── register.php
-│
-└── README.md
+└── 📘 README.md
+
+
+🔥 Features
+
+✔ User Registration
+✔ User Login
+✔ JWT Access Token + Refresh Token
+✔ Token Expiry & Validation
+✔ Protected Profile Route
+✔ Secure Password Hashing using bcrypt
+✔ SQL Injection Protection (Prepared Statements)
+✔ No Framework — Pure Core PHP
+✔ Clean, Modern, Scalable Structure
 
 🛠 Technologies Used
 
-Core PHP 7+ / 8+
+PHP 7+ / 8+
 
 MySQL
 
-JWT (Firebase JWT Library or Custom Implementation)
+JWT (Firebase JWT or Custom Implementation)
 
-Apache (XAMPP / LAMP / WAMP)
+Apache - XAMPP 
 
-⚙️ Setup Instructions
-1️⃣ Clone the Project
-git clone https://github.com/your-repo/php-rest-auth.git
-cd php-rest-auth
+❗ Installation & Setup
+1. Download or Clone the Project
+   git clone https://github.com/a-rehman26/PHP_rest_api_auth_working
+   cd PHP_rest_api_auth_working
 
-2️⃣ Configure Database
+2. Create MySQL Database
+Create a new database:
+  CREATE DATABASE api_auth_php;
+  users.sql db file is already in config folder
 
-Create a database:
+License
 
-CREATE DATABASE auth_api;
-
-
-Import your SQL file if available.
-
-Configure credentials inside:
-
-config/db.php
-
-
-Example:
-
-$host = "localhost";
-$user = "root";
-$pass = "";
-$dbname = "auth_api";
-
-🔐 JWT Configuration
-
-Inside:
-
-helpers/jwt.php
-
-
-Set your secret key:
-
-$secret_key = "YOUR_SECRET_KEY_HERE";
-
-📌 API Endpoints
-1. Register
-
-POST /api/register.php
-
-{
-  "name": "John Doe",
-  "email": "john@example.com",
-  "password": "123456"
-}
-
-2. Login
-
-POST /api/login.php
-
-{
-  "email": "john@example.com",
-  "password": "123456"
-}
-
-
-Response:
-
-{
-  "status": true,
-  "access_token": "xxxxx",
-  "refresh_token": "xxxxx"
-}
-
-3. Access Protected Profile
-
-GET /api/profile.php
-Headers:
-
-Authorization: Bearer <access_token>
-
-4. Refresh Token
-
-POST /api/refresh.php
-
-{
-  "refresh_token": "xxxxx"
-}
-
-🧪 Testing the API
-
-You can test using:
-
-Postman
-
-Thunder Client (VS Code)
-
-Curl
-
-Example:
-
-curl -H "Authorization: Bearer ACCESS_TOKEN" http://localhost/api/home.php
-
-📌 Security Implementations
-
-Passwords stored using:
-
-password_hash($password, PASSWORD_BCRYPT);
-
-
-JWT tokens signed + expiry handled
-
-Token validation middleware
-
-SQL injection protection using prepared statements
-
-📄 License
-
-This project is open-source. Feel free to use and modify it.
+This project is open-source.
+Feel free to use and modify it.
